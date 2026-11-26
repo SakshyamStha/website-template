@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "slug": "buddha-hall",
+    "name": "Buddha Hall",
+    "tagline": "Ground floor hall for grand wedding receptions",
+    "summary": "Our ground floor hall with a center stage and an extended hall section, built for large wedding receptions.",
+    "description": [
+      "Buddha Hall is the ground floor hall of Buddha Palace Banquet in Sanobharyang, Swoyambhu, Kathmandu. It hosts wedding receptions of up to 1,500 guests.",
+      "The hall has a center stage and an extended hall section. Elegant decor and a grand layout suit large gatherings and formal events, and the decor can be customized to your event.",
+      "The venue is on the main street, so your guests can reach it easily, and it is designed to be accessible for guests with mobility challenges."
+    ],
+    "capacity": 1500,
+    "area": null,
+    "floor": "Ground floor",
+    "bestFor": "Wedding receptions",
+    "capacities": [
+      {
+        "label": "Wedding reception",
+        "value": "1,500 guests"
+      }
+    ],
+    "features": [
+      "Ground floor hall",
+      "Center stage",
+      "Extended hall",
+      "Elegant interior with high ceilings and chandeliers",
+      "Customizable seating layout",
+      "Accessible for guests with mobility challenges"
+    ],
+    "art": "hall",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-buddha-hall-1-scaled.jpg",
+    "gallery": [
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-buddha-hall-1-scaled.jpg",
+        "caption": "Buddha Hall, center stage"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-8-scaled.jpg",
+        "caption": "Buddha Hall, center stage view"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-mid-hall-2-scaled.jpg",
+        "caption": "Buddha Hall, extended hall"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/Buddha-Palace-Banquet-in-kathmandu-Banquet-Hall-in-Kathmandu-scaled.jpg",
+        "caption": "Banquet hall in Kathmandu"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/Buddha-Palace-Banquet-in-Swoyambhu-welcomes-you-for-hosting-your-events-scaled.jpg",
+        "caption": "Welcome to Buddha Palace Banquet"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/DSC00665-scaled.jpg",
+        "caption": "Hall setup"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "lumbini-hall",
+    "name": "Lumbini Hall",
+    "tagline": "Top floor hall with an extended rooftop space",
+    "summary": "Our top floor hall with banquet seating and an extended rooftop space, for receptions and wedding ceremonies.",
+    "description": [
+      "Lumbini Hall is the top floor hall of Buddha Palace Banquet in Sanobharyang, Swoyambhu, Kathmandu. It hosts receptions of 300 guests and wedding ceremonies of 500 or more guests.",
+      "The hall has banquet seating and an extended rooftop space. Elegant decor and a grand layout suit formal events, and the decor can be customized to your event.",
+      "The venue is on the main street, so your guests can reach it easily, and it is designed to be accessible for guests with mobility challenges."
+    ],
+    "capacity": 500,
+    "area": null,
+    "floor": "Top floor",
+    "bestFor": "Receptions and wedding ceremonies",
+    "capacities": [
+      {
+        "label": "Reception",
+        "value": "300 guests"
+      },
+      {
+        "label": "Wedding ceremony",
+        "value": "500+ guests"
+      }
+    ],
+    "features": [
+      "Top floor hall",
+      "Banquet seating",
+      "Extended rooftop space",
+      "Elegant interior with high ceilings and chandeliers",
+      "Customizable seating layout",
+      "Accessible for guests with mobility challenges"
+    ],
+    "art": "garden",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-lumbini-hall-rooftop-2-scaled.jpg",
+    "gallery": [
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-lumbini-hall-rooftop-2-scaled.jpg",
+        "caption": "Lumbini Hall, extended rooftop space"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-lumbini-hall-3-scaled.jpg",
+        "caption": "Lumbini Hall, banquet seating"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/Romantic-wedding-at-Buddha-Palace-Banquet-kathmandu-Nepal-1024x683.jpg",
+        "caption": "Romantic wedding at Buddha Palace"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/Buddha-Palace-Banquet-in-kathmandu-Capturing-moments-in-Banquet-powered-by-partySewa-scaled.jpg",
+        "caption": "Capturing moments at the banquet"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/Buddha-Palace-Banquet-in-kathmandu-Best-banquet-moment-in-Kathmandu-scaled.jpg",
+        "caption": "Best banquet moment in Kathmandu"
+      },
+      {
+        "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/DSC00699-scaled.jpg",
+        "caption": "Evening setup"
+      }
+    ]
+  }
+]

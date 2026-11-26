@@ -1,0 +1,154 @@
+@use '../mixins' as *;
+
+// Each plan is its own card, so one, two or many packages all lay out cleanly.
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: var(--sp-4);
+
+  @include up(lg) {
+    gap: var(--sp-5);
+  }
+}
+
+.plan {
+  position: relative;
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  transition:
+    border-color var(--dur-2) var(--ease-out),
+    translate var(--dur-2) var(--ease-out);
+
+  @include can-hover {
+    &:hover {
+      border-color: var(--accent-400);
+      translate: 0 -3px;
+    }
+  }
+}
+
+.plan--featured {
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
+  border-color: transparent;
+
+  :focus-visible {
+    outline-color: var(--accent);
+  }
+
+  .plan__blurb,
+  .plan__unit,
+  .plan__min {
+    color: var(--inverse-soft);
+  }
+
+  .plan__list li::before {
+    border-color: var(--accent);
+  }
+
+  .plan__menu:hover {
+    color: var(--accent);
+  }
+}
+
+.plan__flag {
+  justify-self: start;
+  padding: 0.2rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  @include label;
+  font-weight: 700;
+}
+
+.plan__name {
+  font-size: var(--fs-3);
+}
+
+.plan__blurb,
+.plan__unit,
+.plan__min {
+  color: var(--ink-soft);
+}
+
+.plan__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+.plan__cur {
+  font-size: var(--fs-1);
+}
+
+.plan__amt {
+  font-size: var(--fs-4);
+}
+
+.plan__unit {
+  font-family: var(--font-body);
+  font-size: var(--fs--1);
+}
+
+.plan__min {
+  font-size: var(--fs--1);
+  font-weight: 600;
+}
+
+.plan__list {
+  display: grid;
+  gap: var(--sp-3);
+  margin-block: var(--sp-2) var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid color-mix(in oklab, currentColor 18%, transparent);
+
+  li {
+    position: relative;
+    padding-left: 1.75rem;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.15rem;
+      top: 0.3em;
+      width: 0.4rem;
+      height: 0.8rem;
+      border: solid var(--brand-text);
+      border-width: 0 2px 2px 0;
+      rotate: 40deg;
+    }
+  }
+}
+
+.plan__menu {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  width: fit-content;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.plan__cta {
+  align-self: end;
+  justify-self: stretch;
+
+  @include up(sm) {
+    justify-self: start;
+  }
+}
+
+.packages__note {
+  margin-top: var(--sp-5);
+  color: var(--ink-soft);
+  font-size: var(--fs--1);
+}

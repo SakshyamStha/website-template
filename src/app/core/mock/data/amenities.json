@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Elegant interior design",
+    "text": "Sophisticated interior with high ceilings, intricate chandeliers and lavish decor.",
+    "tag": "Venue"
+  },
+  {
+    "id": 2,
+    "name": "Spacious seating",
+    "text": "The halls comfortably accommodate a large number of guests. Seating can be customized to suit different event layouts.",
+    "tag": "Venue"
+  },
+  {
+    "id": 3,
+    "name": "Accessibility",
+    "text": "The venue is designed to be accessible for all guests, including those with mobility challenges.",
+    "tag": "Venue"
+  },
+  {
+    "id": 4,
+    "name": "Picture-perfect setting",
+    "text": "Stunning landscapes, exceptional amenities and impeccable interiors give couples and photographers a remarkable backdrop.",
+    "tag": "Photography"
+  },
+  {
+    "id": 5,
+    "name": "Easy to reach",
+    "text": "We are on the main street, so it is easier for your guests to commute.",
+    "tag": "Location"
+  },
+  {
+    "id": 6,
+    "name": "Online booking",
+    "text": "Check venue availability, view menu options and submit your inquiry online, any time.",
+    "tag": "Online"
+  }
+]

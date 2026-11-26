@@ -1,0 +1,237 @@
+@use '../mixins' as *;
+
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  padding-top: var(--safe-t);
+  color: var(--inverse-ink);
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+}
+
+.header--solid {
+  background: color-mix(in oklab, var(--bg) 92%, transparent);
+  color: var(--ink);
+  box-shadow: 0 1px 0 var(--line);
+  backdrop-filter: blur(12px) saturate(1.3);
+}
+
+// Pages without a dark hero (hall detail) need readable header text at the top.
+body:has(.hall-page) .header:not(.header--solid) {
+  color: var(--ink);
+}
+
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  height: var(--header-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  min-height: var(--tap);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  font-weight: var(--seed-display-weight);
+  line-height: 1;
+
+  > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.brand__mark {
+  flex: none;
+  width: 1.6rem;
+  height: 2rem;
+  color: var(--accent);
+}
+
+.header--solid .brand__mark {
+  color: var(--brand-text);
+}
+
+.nav {
+  display: none;
+
+  @include up(lg) {
+    display: flex;
+    gap: 0.25rem;
+  }
+}
+
+.nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0.5rem 0.85rem;
+  @include label;
+  text-decoration: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.85rem 0.45rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  @include can-hover {
+    &:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+
+.header__cta {
+  display: none;
+  min-height: var(--tap);
+  padding-inline: 1.25rem;
+
+  @include up(md) {
+    display: inline-flex;
+  }
+}
+
+.header__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.burger {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    scale var(--dur-1) var(--ease-out);
+
+  @include can-hover {
+    &:hover {
+      background: color-mix(in oklab, currentColor 14%, transparent);
+    }
+  }
+
+  &:active {
+    scale: 0.94;
+  }
+
+  @include up(lg) {
+    display: none;
+  }
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: var(--safe-t) var(--gutter) calc(var(--sp-5) + var(--safe-b));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
+  visibility: hidden;
+  clip-path: circle(0% at calc(100% - var(--gutter) - 1.4rem) calc(var(--safe-t) + 2.2rem));
+  transition:
+    clip-path var(--dur-3) var(--ease-in-out),
+    visibility 0s linear var(--dur-3);
+
+  :focus-visible {
+    outline-color: var(--accent);
+  }
+}
+
+.drawer--open {
+  visibility: visible;
+  clip-path: circle(150% at calc(100% - var(--gutter) - 1.4rem) calc(var(--safe-t) + 2.2rem));
+  transition:
+    clip-path var(--dur-3) var(--ease-in-out),
+    visibility 0s linear 0s;
+}
+
+.drawer__top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  height: var(--header-h);
+}
+
+.drawer__list {
+  display: grid;
+  gap: 0.1rem;
+  margin-block: auto;
+  padding-block: var(--sp-5);
+}
+
+.drawer__link {
+  display: block;
+  min-height: var(--tap);
+  padding-block: 0.3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 8vw, 3.25rem);
+  line-height: 1.15;
+  text-decoration: none;
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity var(--dur-3) var(--ease-out),
+    translate var(--dur-3) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+
+  @include can-hover {
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.drawer--open .drawer__link {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(200ms + var(--i) * 50ms), calc(200ms + var(--i) * 50ms), 0s;
+}
+
+.drawer__foot {
+  display: grid;
+  flex: none;
+  gap: var(--sp-2);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--inverse-line);
+  color: var(--inverse-soft);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    width: fit-content;
+    text-decoration: none;
+  }
+}

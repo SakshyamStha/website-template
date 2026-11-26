@@ -1,0 +1,20 @@
+// Signature details for Ivory Palace. Loaded last so it can refine components.
+// Keep this file small: anything shared belongs in the component files.
+
+// Gold hairline above every section heading
+.section-head::before {
+  content: '';
+  width: 3rem;
+  height: 1px;
+  background: var(--accent-400);
+}
+
+// Inner gold frame on the featured package
+.plan--featured::before {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
+  border-radius: calc(var(--r-lg) - 0.4rem);
+  pointer-events: none;
+}

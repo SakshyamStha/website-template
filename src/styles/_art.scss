@@ -1,0 +1,31 @@
+.art,
+.art__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.f-b6 { fill: var(--brand-600); }
+.f-b7 { fill: var(--brand-700); }
+.f-b8 { fill: var(--brand-800); }
+.f-b9 { fill: var(--brand-900); }
+.f-a2 { fill: var(--accent-200); }
+.f-a3 { fill: var(--accent-300); }
+.f-a4 { fill: var(--accent-400); }
+.f-p5 { fill: var(--pop-500); }
+.s-a3 { stroke: var(--accent-300); }
+.s-a4 { stroke: var(--accent-400); }
+.s-b6 { stroke: var(--brand-600); }
+.st-b9 { stop-color: var(--brand-900); }
+.st-b8 { stop-color: var(--brand-800); }
+.st-b7 { stop-color: var(--brand-700); }
+.st-b6 { stop-color: var(--brand-600); }
+.st-a2 { stop-color: var(--accent-200); }
+.st-a4 { stop-color: var(--accent-400); }
+.st-p5 { stop-color: var(--pop-500); }
+.o-3 { opacity: 0.3; }
+.o-5 { opacity: 0.5; }
+.o-6 { opacity: 0.6; }
+.o-8 { opacity: 0.8; }
+.o-9 { opacity: 0.9; }

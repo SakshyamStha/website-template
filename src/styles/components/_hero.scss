@@ -1,0 +1,348 @@
+@use '../mixins' as *;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--inverse-bg);
+  color: var(--inverse-ink);
+  padding-top: calc(var(--header-total) + clamp(3.5rem, 8vw, 7rem));
+  padding-bottom: clamp(5.5rem, 9vw, 8rem);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(60% 55% at 78% 40%, color-mix(in oklab, var(--accent) 20%, transparent), transparent 70%);
+  }
+}
+
+.hero__lights {
+  position: absolute;
+  top: calc(var(--header-total) - 0.5rem);
+  left: 0;
+  width: 100%;
+  height: clamp(3rem, 7vw, 7rem);
+  pointer-events: none;
+}
+
+.hero__grid {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  }
+}
+
+.hero__copy {
+  display: grid;
+  gap: var(--sp-5);
+  justify-items: start;
+  min-width: 0;
+}
+
+.hero__badge {
+  padding: 0.4rem 0.95rem;
+  border: 1px solid var(--inverse-line);
+  border-radius: var(--r-pill);
+  color: var(--accent);
+  @include label;
+}
+
+.hero__title {
+  font-size: var(--fs-5);
+  line-height: 1.02;
+}
+
+.hero__word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  margin-right: 0.2em;
+  vertical-align: top;
+}
+
+.hero__word-in {
+  display: inline-block;
+}
+
+.hero__lead {
+  max-width: 46ch;
+  color: var(--inverse-soft);
+  font-size: var(--fs-1);
+  line-height: 1.55;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  width: 100%;
+
+  .btn {
+    flex: 1 1 14rem;
+
+    @include up(sm) {
+      flex: 0 1 auto;
+    }
+  }
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.25rem, 1fr));
+  gap: var(--sp-4);
+  width: 100%;
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--inverse-line);
+
+  @include up(sm) {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, max-content));
+    gap: var(--sp-5) var(--sp-7);
+  }
+}
+
+.hero__fact {
+  display: grid;
+  gap: 0.15rem;
+  align-content: start;
+
+  strong {
+    font-family: var(--font-display);
+    font-size: var(--fs-3);
+    font-weight: var(--seed-display-weight);
+    line-height: 1;
+  }
+
+  span {
+    color: var(--inverse-soft);
+    font-size: var(--fs--1);
+    line-height: 1.3;
+  }
+}
+
+.hero__stage {
+  position: relative;
+  width: min(82%, 19rem);
+  margin-inline: auto;
+
+  @include up(md) {
+    width: min(100%, 24rem);
+  }
+
+  @include up(lg) {
+    width: min(100%, 28rem);
+    margin-right: 0;
+  }
+}
+
+.hero__ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--inverse-line);
+  border-radius: var(--r-arch-top);
+  border-bottom: 0;
+}
+
+.hero__ring--outer {
+  scale: 1.14;
+  translate: 0 -2.2%;
+  opacity: 0.6;
+}
+
+.hero__ring--inner {
+  scale: 1.06;
+  translate: 0 -1.1%;
+}
+
+.hero__arch {
+  box-shadow: var(--shadow-3);
+}
+
+.hero__caption {
+  position: absolute;
+  left: 50%;
+  bottom: -1.1rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.1rem;
+  width: max-content;
+  max-width: calc(100% + 2rem);
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--r-btn);
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: center;
+  text-wrap: balance;
+  translate: -50% 0;
+  box-shadow: var(--shadow-2);
+
+  strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: var(--seed-display-weight);
+    line-height: 1.1;
+  }
+
+  span {
+    font-size: var(--fs--1);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+// Availability finder: stacked on phones, one bar on desktop.
+.finder {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: var(--sp-3);
+  width: var(--container);
+  margin: -3.5rem auto 0;
+  padding: var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--bg-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-3);
+
+  @include up(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include up(lg) {
+    grid-template-columns: 1.3fr 1fr 0.8fr auto;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-5);
+  }
+}
+
+.finder__field {
+  display: grid;
+  gap: 0.1rem;
+  align-content: center;
+  min-width: 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+
+  @include up(lg) {
+    padding: 0.4rem var(--sp-5) 0.4rem 0;
+    margin-right: var(--sp-5);
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  label {
+    color: var(--ink-soft);
+    @include label;
+  }
+
+  select,
+  input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.25rem 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    font-weight: 600;
+    transition: border-color var(--dur-2) var(--ease-out);
+
+    &:focus {
+      outline: none;
+      border-color: var(--brand-fill);
+    }
+  }
+
+  option {
+    background: var(--bg-raised);
+    color: var(--ink);
+  }
+}
+
+.finder__submit {
+  @include up(sm) {
+    grid-column: 1 / -1;
+  }
+
+  @include up(lg) {
+    grid-column: auto;
+    min-width: 13rem;
+  }
+}
+
+@include motion {
+  .hero__lights-wire {
+    stroke-dasharray: 1;
+    animation: draw var(--dur-4) var(--ease-in-out) both;
+  }
+
+  .hero__word-in {
+    animation: rise-in var(--dur-4) var(--ease-out) both;
+    animation-delay: calc(300ms + var(--i) * 70ms);
+  }
+
+  .hero__badge {
+    animation: fade-in var(--dur-3) var(--ease-out) 200ms both;
+  }
+
+  .hero__lead,
+  .hero__actions,
+  .hero__facts {
+    animation: fade-up var(--dur-3) var(--ease-out) both;
+  }
+
+  .hero__lead {
+    animation-delay: 800ms;
+  }
+
+  .hero__actions {
+    animation-delay: 920ms;
+  }
+
+  .hero__facts {
+    animation-delay: 1040ms;
+  }
+
+  .hero__arch {
+    animation: wipe-up calc(var(--dur-4) * 1.2) var(--ease-in-out) 300ms both;
+
+    app-art {
+      animation: scale-settle calc(var(--dur-4) * 1.8) var(--ease-out) 300ms both;
+    }
+  }
+
+  .hero__ring {
+    animation: fade-in var(--dur-4) var(--ease-out) 900ms both;
+  }
+
+  .hero__caption {
+    animation: pop-in var(--dur-3) var(--ease-spring) 1200ms both;
+  }
+
+  .finder {
+    animation: fade-up var(--dur-3) var(--ease-out) 1200ms both;
+  }
+}
+
+.bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@include motion {
+  .bulb {
+    animation:
+      bulb-on 480ms var(--ease-out) both,
+      twinkle 4.5s ease-in-out infinite;
+    animation-delay: calc(300ms + var(--i) * 60ms), calc(1800ms + var(--i) * 260ms);
+  }
+}

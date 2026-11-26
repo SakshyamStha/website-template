@@ -1,0 +1,124 @@
+// Derived design tokens. Everything here is computed from the --seed-* values
+// defined in _theme.scss and _presets.scss. Components only read these tokens.
+@use 'sass:list';
+@use 'sass:string';
+
+$steps: (
+  50: 96 0.16,
+  100: 92 0.3,
+  200: 85 0.52,
+  300: 77 0.78,
+  400: 68 0.96,
+  500: 58 1,
+  600: 49 1,
+  700: 40 0.94,
+  800: 31 0.8,
+  900: 22 0.6
+);
+
+@function tone($name, $l, $f) {
+  @return string.unquote('oklch(#{$l}% calc(var(--seed-#{$name}-chroma) * #{$f}) var(--seed-#{$name}-hue))');
+}
+
+@mixin ramp($name) {
+  @each $key, $pair in $steps {
+    --#{$name}-#{$key}: #{tone($name, list.nth($pair, 1), list.nth($pair, 2))};
+  }
+}
+
+:root {
+  @include ramp(brand);
+  @include ramp(accent);
+  @include ramp(pop);
+
+  // Surfaces and ink
+  --bg: oklch(var(--seed-surface-l) var(--seed-neutral-chroma) var(--seed-neutral-hue));
+  --bg-alt: oklch(calc(var(--seed-surface-l) - 3.5% * var(--seed-mode)) calc(var(--seed-neutral-chroma) * 1.7) var(--seed-neutral-hue));
+  --bg-raised: oklch(calc(var(--seed-surface-l) + 2.5% + 1.25% * (1 - var(--seed-mode))) calc(var(--seed-neutral-chroma) * 0.6) var(--seed-neutral-hue));
+  --ink: oklch(var(--seed-ink-l) calc(var(--seed-neutral-chroma) * 2.2) var(--seed-neutral-hue));
+  --ink-soft: oklch(calc(var(--seed-ink-l) + 27% * var(--seed-mode)) calc(var(--seed-neutral-chroma) * 2) var(--seed-neutral-hue));
+  --line: oklch(calc(var(--seed-surface-l) - 14% * var(--seed-mode)) calc(var(--seed-neutral-chroma) * 2) var(--seed-neutral-hue));
+
+  // Roles
+  --brand-text: var(--brand-700);
+  --brand-fill: var(--brand-700);
+  --brand-fill-hover: var(--brand-900);
+  --on-brand: oklch(98.5% 0.01 var(--seed-brand-hue));
+  --accent: var(--accent-300);
+  --accent-ink: var(--accent-900);
+  --pop: var(--pop-500);
+  --danger: oklch(52% 0.19 25);
+  --focus: var(--brand-600);
+
+  // Dark slabs (hero, stats, enquiry, footer, drawer)
+  --inverse-bg: var(--brand-900);
+  --inverse-ink: oklch(96.5% 0.012 var(--seed-brand-hue));
+  --inverse-soft: oklch(82% 0.03 var(--seed-brand-hue));
+  --inverse-line: oklch(100% 0 0 / 0.16);
+
+  // Text and chrome on top of photography
+  --on-media: oklch(98% 0.01 var(--seed-brand-hue));
+  --scrim: oklch(14% 0.03 var(--seed-brand-hue) / 0.55);
+  --scrim-strong: oklch(12% 0.03 var(--seed-brand-hue) / 0.9);
+
+  // Shape
+  --r-sm: calc(var(--seed-radius) * 0.55);
+  --r-md: var(--seed-radius);
+  --r-lg: calc(var(--seed-radius) * 1.8);
+  --r-pill: 999px;
+  --r-btn: var(--seed-btn-radius);
+  --r-arch: 50% 50% var(--r-md) var(--r-md) / 37.5% 37.5% var(--r-md) var(--r-md);
+  --r-arch-top: 50% 50% 0 0 / 37.5% 37.5% 0 0;
+
+  // Label style
+  --label-case: var(--seed-label-case);
+  --label-track: var(--seed-label-tracking);
+
+  // Elevation (kept subtle: used only on floating things)
+  --shadow-1: 0 1px 2px oklch(20% 0.04 var(--seed-brand-hue) / 0.08);
+  --shadow-2: 0 2px 4px oklch(20% 0.04 var(--seed-brand-hue) / 0.06), 0 12px 28px -14px oklch(20% 0.05 var(--seed-brand-hue) / 0.28);
+  --shadow-3: 0 4px 8px oklch(20% 0.04 var(--seed-brand-hue) / 0.06), 0 24px 48px -24px oklch(18% 0.06 var(--seed-brand-hue) / 0.4);
+
+  // Type
+  --font-display: var(--seed-font-display);
+  --font-body: var(--seed-font-body);
+
+  --fs--1: clamp(0.8125rem, 0.79rem + 0.1vw, 0.9rem);
+  --fs-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --fs-1: clamp(1.125rem, 1.05rem + 0.4vw, 1.4rem);
+  --fs-2: clamp(1.4rem, 1.2rem + 1vw, 2.1rem);
+  --fs-3: clamp(1.75rem, 1.4rem + 1.8vw, 3rem);
+  --fs-4: clamp(2.1rem, 1.5rem + 3vw, 4.25rem);
+  --fs-5: clamp(2.4rem, 1.4rem + 5vw, 5.75rem);
+
+  // Spacing
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4.5rem;
+  --sp-9: 7rem;
+
+  // Layout
+  --section-y: calc(clamp(3.5rem, 2.5rem + 6vw, 8rem) * var(--seed-density));
+  --gutter: max(clamp(1.25rem, 0.8rem + 2.4vw, 3rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --container-w: 80rem;
+  --container: min(100% - var(--gutter) * 2, var(--container-w));
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --header-h: clamp(4rem, 3.5rem + 1.4vw, 5rem);
+  --header-total: calc(var(--header-h) + var(--safe-t));
+  --tap: 2.75rem; // minimum touch target (44px)
+
+  // Motion
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-1: calc(160ms * var(--seed-motion));
+  --dur-2: calc(320ms * var(--seed-motion));
+  --dur-3: calc(560ms * var(--seed-motion));
+  --dur-4: calc(960ms * var(--seed-motion));
+}

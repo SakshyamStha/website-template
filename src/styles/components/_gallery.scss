@@ -1,0 +1,83 @@
+@use '../mixins' as *;
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: clamp(8.5rem, 30vw, 13rem);
+  grid-auto-flow: dense;
+  gap: var(--sp-2);
+
+  @include up(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: clamp(10rem, 16vw, 15rem);
+    gap: var(--sp-3);
+  }
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--brand-800);
+
+  &:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  &:nth-child(4),
+  &:nth-child(7) {
+    grid-column: span 2;
+  }
+
+  @include up(md) {
+    &:nth-child(4) {
+      grid-column: span 1;
+      grid-row: span 2;
+    }
+
+    &:nth-child(6) {
+      grid-column: span 2;
+    }
+
+    &:nth-child(7) {
+      grid-column: span 1;
+    }
+  }
+}
+
+.tile app-art {
+  transition: scale var(--dur-4) var(--ease-out);
+}
+
+@include can-hover {
+  .tile:hover app-art {
+    scale: 1.05;
+  }
+}
+
+.tile__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: var(--sp-6) var(--sp-3) var(--sp-3);
+  background: linear-gradient(to top, var(--scrim-strong), transparent);
+  color: var(--on-media);
+  font-size: var(--fs--1);
+  font-weight: 600;
+  line-height: 1.3;
+  transition:
+    translate var(--dur-3) var(--ease-out),
+    opacity var(--dur-3) var(--ease-out);
+
+  @include can-hover {
+    opacity: 0;
+    translate: 0 0.5rem;
+  }
+}
+
+.tile:hover .tile__caption,
+.tile:focus-within .tile__caption,
+.tile:focus-visible .tile__caption {
+  opacity: 1;
+  translate: 0 0;
+}

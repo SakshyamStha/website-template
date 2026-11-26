@@ -1,0 +1,137 @@
+@use '../mixins' as *;
+
+.enquiry__grid {
+  display: grid;
+  gap: var(--sp-6);
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+}
+
+.enquiry__head {
+  margin-bottom: var(--sp-5);
+}
+
+.contact {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem var(--sp-4);
+  align-items: start;
+  min-width: 0;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  app-icon {
+    grid-row: span 2;
+    margin-top: 0.15rem;
+    color: var(--accent);
+  }
+
+  strong {
+    font-weight: 650;
+  }
+
+  span {
+    color: var(--inverse-soft);
+    font-size: var(--fs--1);
+  }
+}
+
+a.contact__row {
+  @include can-hover {
+    &:hover strong {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-3);
+}
+
+.form {
+  display: grid;
+  gap: var(--sp-4);
+
+  @include up(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.form .field--wide,
+.form__foot {
+  @include up(sm) {
+    grid-column: 1 / -1;
+  }
+}
+
+.form__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+
+  .btn {
+    flex: 1 1 100%;
+
+    @include up(sm) {
+      flex: 0 0 auto;
+      min-width: 13rem;
+    }
+  }
+}
+
+.form__status {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.done {
+  display: grid;
+  gap: var(--sp-4);
+  justify-items: start;
+  padding-block: var(--sp-5);
+}
+
+.done__mark {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+
+  path {
+    stroke-dasharray: 30;
+  }
+}
+
+.done__title {
+  font-size: var(--fs-3);
+}
+
+@include motion {
+  .done__mark {
+    animation: pop-in var(--dur-3) var(--ease-spring) both;
+
+    path {
+      animation: check-draw var(--dur-3) var(--ease-in-out) 300ms both;
+    }
+  }
+}

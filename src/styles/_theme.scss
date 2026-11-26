@@ -1,0 +1,34 @@
+// THEME: Ivory Palace
+// Warm ivory surfaces, deep wine brand, champagne gold accent, soft pill shapes,
+// classical serif headings. This file is the theme's visual identity:
+// change the values below (or replace the whole file) to restyle the site.
+:root {
+  // Colour seeds (hue 0-360, chroma 0-0.3)
+  --seed-brand-hue: 18;
+  --seed-brand-chroma: 0.09;
+  --seed-accent-hue: 82;
+  --seed-accent-chroma: 0.13;
+  --seed-pop-hue: 350;
+  --seed-pop-chroma: 0.12;
+  --seed-neutral-hue: 82;
+  --seed-neutral-chroma: 0.01;
+
+  // Mode: surface lightness, ink lightness, 1 = light, -1 = dark
+  --seed-surface-l: 97.5%;
+  --seed-ink-l: 20%;
+  --seed-mode: 1;
+
+  // Shape and rhythm
+  --seed-radius: 0.875rem;
+  --seed-btn-radius: 999px;
+  --seed-density: 1;
+  --seed-motion: 1;
+
+  // Type
+  --seed-display-weight: 500;
+  --seed-display-tracking: -0.005em;
+  --seed-label-case: none;
+  --seed-label-tracking: 0.01em;
+  --seed-font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --seed-font-body: 'Jost', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}

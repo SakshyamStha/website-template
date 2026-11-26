@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+// Palace website theme entry point.
+// To switch the whole look: replace this file and the styles/ folder with another theme pack.
+// Order matters: seeds -> derived tokens -> presets (override roles) -> base -> components -> identity.
+@use "styles/fonts";
+@use "styles/theme";
+@use "styles/tokens";
+@use "styles/presets";
+@use "styles/base";
+@use "styles/typography";
+@use "styles/layout";
+@use "styles/buttons";
+@use "styles/forms";
+@use "styles/animations";
+@use "styles/art";
+@use "styles/components/header";
+@use "styles/components/hero";
+@use "styles/components/ticker";
+@use "styles/components/halls";
+@use "styles/components/hall-cards";
+@use "styles/components/amenities";
+@use "styles/components/packages";
+@use "styles/components/stats";
+@use "styles/components/gallery";
+@use "styles/components/reviews";
+@use "styles/components/enquiry";
+@use "styles/components/footer";
+@use "styles/components/hall-detail";
+@use "styles/components/theme-switcher";
+@use "styles/identity";

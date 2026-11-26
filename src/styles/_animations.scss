@@ -1,0 +1,152 @@
+@use 'mixins' as *;
+
+@keyframes rise-in {
+  from {
+    translate: 0 110%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes scale-settle {
+  from {
+    scale: 1.18;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bulb-on {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes marquee {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 30;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@include motion {
+  [data-reveal='rise'] {
+    opacity: 0;
+    translate: 0 1.25rem;
+    transition:
+      opacity var(--dur-3) var(--ease-out) calc(min(var(--i, 0), 4) * 80ms),
+      translate var(--dur-3) var(--ease-out) calc(min(var(--i, 0), 4) * 80ms);
+
+    &.is-in {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  [data-reveal='mask'] {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path var(--dur-4) var(--ease-in-out) calc(min(var(--i, 0), 6) * 90ms);
+
+    app-art {
+      scale: 1.2;
+      transition: scale calc(var(--dur-4) * 1.4) var(--ease-out) calc(min(var(--i, 0), 6) * 90ms);
+    }
+
+    &.is-in {
+      clip-path: inset(0 0 0 0);
+
+      app-art {
+        scale: 1;
+      }
+    }
+  }
+
+  [data-reveal='line'] {
+    &::before {
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-4) var(--ease-in-out) calc(min(var(--i, 0), 6) * 60ms);
+    }
+
+    &.is-in::before {
+      transform: scaleX(1);
+    }
+  }
+}

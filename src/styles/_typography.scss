@@ -1,0 +1,35 @@
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--seed-display-weight);
+  letter-spacing: var(--seed-display-tracking);
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.section-title {
+  font-size: var(--fs-4);
+  max-width: 20ch;
+}
+
+.lead {
+  max-width: 52ch;
+  color: var(--ink-soft);
+  font-size: var(--fs-1);
+  line-height: 1.55;
+}
+
+.section-head {
+  display: grid;
+  gap: var(--sp-4);
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}

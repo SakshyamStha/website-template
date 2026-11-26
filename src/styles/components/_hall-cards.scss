@@ -1,0 +1,219 @@
+@use '../mixins' as *;
+
+.hall-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: var(--sp-4);
+
+  @include up(lg) {
+    gap: var(--sp-5);
+  }
+}
+
+.hall-card {
+  position: relative;
+  display: block;
+  min-height: 21rem;
+  overflow: hidden;
+  border-radius: var(--r-lg) var(--r-lg) var(--r-sm) var(--r-sm);
+  color: var(--on-media);
+  text-decoration: none;
+  isolation: isolate;
+  background: var(--inverse-bg);
+  transition:
+    translate var(--dur-3) var(--ease-out),
+    box-shadow var(--dur-3) var(--ease-out);
+
+  @include up(sm) {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  @include up(lg) {
+    aspect-ratio: 4 / 3.4;
+  }
+
+  @include can-hover {
+    &:hover {
+      translate: 0 -0.3rem;
+      box-shadow: var(--shadow-3);
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  // One scrim keeps white text legible on any photo.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent 35%, var(--scrim-strong) 100%);
+    pointer-events: none;
+  }
+}
+
+.hall-card__media,
+.hall-card__media app-art,
+.hall-card__media .art,
+.hall-card__media .art__img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hall-card__media .art__img,
+.hall-card__media .art {
+  object-fit: cover;
+  transition: transform var(--dur-4) var(--ease-out);
+}
+
+@include can-hover {
+  .hall-card:hover .hall-card__media .art__img,
+  .hall-card:hover .hall-card__media .art {
+    transform: scale(1.05);
+  }
+}
+
+.hall-card__floor {
+  position: absolute;
+  top: var(--sp-3);
+  left: var(--sp-3);
+  z-index: 2;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--r-pill);
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+  @include label;
+}
+
+.hall-card__body {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: var(--sp-4);
+
+  @include up(md) {
+    padding: var(--sp-5);
+  }
+}
+
+.hall-card__name {
+  margin: 0 0 0.4rem;
+  color: inherit;
+  font-size: var(--fs-3);
+  line-height: 1.1;
+}
+
+.hall-card__caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: var(--fs--1);
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}
+
+.hall-card__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-3) var(--ease-out),
+    opacity var(--dur-2) var(--ease-out);
+}
+
+.hall-card__more-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.hall-card:hover .hall-card__more,
+.hall-card:focus-visible .hall-card__more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.hall-card__summary {
+  margin: var(--sp-3) 0 var(--sp-2);
+  font-size: var(--fs--1);
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+.hall-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 var(--sp-3);
+
+  li {
+    padding: 0.2rem 0.7rem;
+    border: 1px solid color-mix(in oklab, var(--on-media) 40%, transparent);
+    border-radius: var(--r-pill);
+    font-size: var(--fs--1);
+  }
+}
+
+.hall-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--r-btn);
+  background: var(--accent);
+  color: var(--accent-ink);
+  @include label;
+  font-size: var(--fs-0);
+  font-weight: 650;
+  transition: gap var(--dur-2) var(--ease-out);
+}
+
+@include can-hover {
+  .hall-card:hover .hall-card__cta {
+    gap: 0.85rem;
+  }
+}
+
+// Touch screens have no hover: always show the CTA, keep the card compact.
+@include no-hover {
+  .hall-card__more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .hall-card__summary,
+  .hall-card__facts {
+    display: none;
+  }
+
+  .hall-card__cta {
+    margin-top: var(--sp-3);
+  }
+}
+
+@include still {
+  .hall-card,
+  .hall-card__media .art__img,
+  .hall-card__media .art,
+  .hall-card__more,
+  .hall-card__cta {
+    transition: none;
+  }
+}
+
+.hall-cards--compact .hall-card {
+  @include up(sm) {
+    aspect-ratio: 16 / 10;
+  }
+}

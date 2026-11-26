@@ -1,0 +1,63 @@
+@use 'mixins' as *;
+
+.field {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  min-width: 0;
+
+  label {
+    @include label;
+    color: var(--ink-soft);
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: 0.7rem 1rem;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-sm);
+    background: var(--bg);
+    accent-color: var(--brand-fill);
+    transition:
+      border-color var(--dur-2) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out);
+
+    &:hover {
+      border-color: var(--ink-soft);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--brand-fill);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand-fill) 22%, transparent);
+    }
+  }
+
+  textarea {
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  option {
+    background: var(--bg-raised);
+    color: var(--ink);
+  }
+}
+
+.field.is-invalid {
+  input,
+  select,
+  textarea {
+    border-color: var(--danger);
+  }
+}
+
+.field__error {
+  color: var(--danger);
+  font-size: var(--fs--1);
+  font-weight: 500;
+}

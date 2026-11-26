@@ -1,0 +1,62 @@
+@use '../mixins' as *;
+
+.ticker {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: var(--sp-6);
+  overflow: hidden;
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+}
+
+.ticker__group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  padding-right: clamp(1.5rem, 4vw, 3.5rem);
+  font-family: var(--font-display);
+  font-size: var(--fs-2);
+  line-height: 1.2;
+  white-space: nowrap;
+
+  &::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: clamp(1.5rem, 4vw, 3.5rem);
+    background: var(--accent-400);
+    rotate: 45deg;
+  }
+
+  @include up(md) {
+    font-size: var(--fs-3);
+  }
+}
+
+@include motion {
+  .ticker__track {
+    animation: marquee 48s linear infinite;
+  }
+
+  @include can-hover {
+    .ticker:hover .ticker__track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@include still {
+  .ticker {
+    overflow-x: auto;
+  }
+
+  .ticker__group[aria-hidden='true'] {
+    display: none;
+  }
+}

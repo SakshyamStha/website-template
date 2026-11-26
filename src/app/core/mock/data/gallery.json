@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "caption": "Buddha Hall, center stage",
+    "art": "arch",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-buddha-hall-1-scaled.jpg"
+  },
+  {
+    "id": 2,
+    "caption": "Buddha Hall, center stage view",
+    "art": "hall",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-8-scaled.jpg"
+  },
+  {
+    "id": 3,
+    "caption": "Buddha Hall, extended hall",
+    "art": "hall",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-mid-hall-2-scaled.jpg"
+  },
+  {
+    "id": 4,
+    "caption": "Lumbini Hall, extended rooftop space",
+    "art": "garden",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-lumbini-hall-rooftop-2-scaled.jpg"
+  },
+  {
+    "id": 5,
+    "caption": "Lumbini Hall, banquet seating",
+    "art": "feast",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Best-banquet-in-Kathmandu-Buddha-Palace-lumbini-hall-3-scaled.jpg"
+  },
+  {
+    "id": 6,
+    "caption": "Romantic wedding at Buddha Palace",
+    "art": "arch",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/Romantic-wedding-at-Buddha-Palace-Banquet-kathmandu-Nepal-1024x683.jpg"
+  },
+  {
+    "id": 7,
+    "caption": "Banquet hall in Kathmandu",
+    "art": "hall",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/08/Buddha-Palace-Banquet-in-kathmandu-Banquet-Hall-in-Kathmandu-scaled.jpg"
+  }
+]

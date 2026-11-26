@@ -1,0 +1,67 @@
+@use 'mixins' as *;
+
+.btn {
+  --btn-bg: var(--brand-fill);
+  --btn-wipe: var(--brand-fill-hover);
+  --btn-fg: var(--on-brand);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  max-width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-btn);
+  background:
+    linear-gradient(var(--btn-wipe) 0 0) no-repeat left / 0% 100%,
+    var(--btn-bg);
+  color: var(--btn-fg);
+  @include label;
+  font-size: var(--fs-0);
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  transition:
+    background-size var(--dur-3) var(--ease-out),
+    scale var(--dur-1) var(--ease-out),
+    translate var(--dur-2) var(--ease-out),
+    box-shadow var(--dur-2) var(--ease-out);
+
+  @include can-hover {
+    &:hover {
+      background-size: 100% 100%;
+      translate: 0 -2px;
+      box-shadow: var(--shadow-2);
+    }
+  }
+
+  &:active {
+    scale: 0.98;
+  }
+}
+
+.btn--accent {
+  --btn-bg: var(--accent);
+  --btn-wipe: var(--accent-200);
+  --btn-fg: var(--accent-ink);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-wipe: color-mix(in oklab, currentColor 12%, transparent);
+  --btn-fg: currentColor;
+  border-color: currentColor;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  pointer-events: none;
+}

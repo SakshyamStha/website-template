@@ -1,0 +1,43 @@
+@use 'sass:map';
+
+// Breakpoints (mobile-first). 1rem = 16px in media queries.
+$breakpoints: (sm: 40rem, md: 56rem, lg: 70rem, xl: 88rem, xxl: 120rem);
+
+@mixin up($key) {
+  @media (min-width: map.get($breakpoints, $key)) {
+    @content;
+  }
+}
+
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin still {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+// Hover effects only on real pointers. Touch screens never get stuck hover states.
+@mixin can-hover {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin no-hover {
+  @media (hover: none), (pointer: coarse) {
+    @content;
+  }
+}
+
+// Small uppercase-able label. Case and tracking come from the theme.
+@mixin label {
+  font-size: var(--fs--1);
+  font-weight: 600;
+  text-transform: var(--label-case);
+  letter-spacing: var(--label-track);
+}

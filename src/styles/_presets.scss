@@ -1,0 +1,52 @@
+// Colour presets. The preset id comes from the API (theme.preset) or the theme
+// switcher and is set as <html data-theme="...">. Ids must stay: jade, midnight,
+// rose, forest. Default (no preset) is the wine and gold look from _theme.scss.
+@mixin dark {
+  --seed-surface-l: 17%;
+  --seed-ink-l: 95%;
+  --seed-mode: -1;
+  --brand-text: var(--brand-300);
+  --brand-fill: var(--brand-600);
+  --brand-fill-hover: var(--brand-500);
+  --inverse-bg: var(--brand-800);
+  --danger: oklch(74% 0.16 25);
+  --focus: var(--accent-300);
+  color-scheme: dark;
+}
+
+[data-theme='jade'] {
+  --seed-brand-hue: 188;
+  --seed-brand-chroma: 0.075;
+  --seed-accent-hue: 78;
+  --seed-pop-hue: 25;
+  --seed-neutral-hue: 190;
+  --seed-neutral-chroma: 0.008;
+}
+
+[data-theme='midnight'] {
+  @include dark;
+  --seed-brand-hue: 255;
+  --seed-brand-chroma: 0.08;
+  --seed-accent-hue: 84;
+  --seed-pop-hue: 350;
+  --seed-neutral-hue: 258;
+  --seed-neutral-chroma: 0.02;
+}
+
+[data-theme='rose'] {
+  --seed-brand-hue: 8;
+  --seed-brand-chroma: 0.1;
+  --seed-accent-hue: 84;
+  --seed-pop-hue: 190;
+  --seed-neutral-hue: 15;
+  --seed-neutral-chroma: 0.01;
+}
+
+[data-theme='forest'] {
+  --seed-brand-hue: 152;
+  --seed-brand-chroma: 0.075;
+  --seed-accent-hue: 80;
+  --seed-pop-hue: 20;
+  --seed-neutral-hue: 130;
+  --seed-neutral-chroma: 0.012;
+}

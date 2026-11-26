@@ -242,9 +242,9 @@ import { Enquiry } from '../home/sections/enquiry';
                   <p class="plan__blurb">{{ p.blurb }}</p>
                   <p class="plan__price">
                     <span class="plan__cur">{{ s().currency }}</span>
-                    <!-- <span class="plan__amt">{{
+                    <span class="plan__amt">{{
                       p.pricePerPlate | number
-                    }}</span> -->
+                    }}</span>
                     <span class="plan__unit">per plate</span>
                   </p>
                   <p class="plan__min">

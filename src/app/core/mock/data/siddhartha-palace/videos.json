@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "title": "Venue tour",
+    "caption": "A walk through Siddhartha Palace, Sukedhara (Ring Road).",
+    "video": {
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=K3_UOo8vUKs",
+      "poster": null
+    }
+  },
+  {
+    "id": 2,
+    "title": "Decoration setups",
+    "caption": "The banquet adapts to any floral decoration and event theme.",
+    "video": {
+      "type": "mp4",
+      "url": "/Siddartha-Palace-Banquet-Decoration-Video-powered-by-partySewa.mp4",
+      "poster": null
+    }
+  },
+  {
+    "id": 3,
+    "title": "Menu offering",
+    "caption": "A look at the menu spread.",
+    "video": {
+      "type": "mp4",
+      "url": "/Best-Banquet-Menu-in-kathmandu-Siddhartha-Palace-Banquet-in-kathmandu-powered-by-partySewa.mp4",
+      "poster": null
+    }
+  },
+  {
+    "id": 4,
+    "title": "Veg menu counter",
+    "caption": "Vegetarian menu counter.",
+    "video": {
+      "type": "mp4",
+      "url": "/Best-Banquet-Menu-in-kathmandu-Veg-Menu-Counter-Siddhartha-Palace-Banquet-in-kathmandu-powered-by-partySewa.mp4",
+      "poster": null
+    }
+  },
+  {
+    "id": 5,
+    "title": "Live counter menu",
+    "caption": "Live counters at your event.",
+    "video": {
+      "type": "mp4",
+      "url": "/Best-Banquet-Menu-in-kathmandu-Live-Counter-Menu-Siddhartha-Palace-Banquet-in-kathmandu-powered-by-partySewa.mp4",
+      "poster": null
+    }
+  },
+  {
+    "id": 6,
+    "title": "Live counter, veg",
+    "caption": "Vegetarian live counter.",
+    "video": {
+      "type": "mp4",
+      "url": "/Siddhartha-Palace-Banquet-in-kathmandu-offering-LIVE-Counter-menu-Veg-powered-by-partySewa.mp4",
+      "poster": null
+    }
+  },
+  {
+    "id": 7,
+    "title": "Live counter, non-veg",
+    "caption": "Non-vegetarian live counter.",
+    "video": {
+      "type": "mp4",
+      "url": "/Siddhartha-Palace-Banquet-in-kathmandu-offering-LIVE-Counter-menu-Non-veg-powered-by-partySewa.mp4",
+      "poster": null
+    }
+  }
+]

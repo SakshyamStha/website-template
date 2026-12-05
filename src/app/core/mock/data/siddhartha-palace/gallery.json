@@ -3,36 +3,58 @@
     "id": 1,
     "caption": "Grand Buddha Hall, grand stage",
     "art": "arch",
-    "image": null
+    "image": null,
+    "video": {
+      "type": "mp4",
+      "url": "/Best-Banquet-Hall-in-kathmandu-Buddha-Hall-Banquet-Siddhartha-Palace-Banquet-in-kathmandu-powered-by-partySewa.mp4.mp4",
+      "poster": null
+    }
   },
   {
     "id": 2,
-    "caption": "Grand Buddha Hall, dining hall",
-    "art": "feast",
-    "image": null
+    "caption": "Wedding decoration",
+    "art": "hall",
+    "image": null,
+    "video": {
+      "type": "mp4",
+      "url": "/Siddartha-Palace-Banquet-Decoration-Video-powered-by-partySewa.mp4",
+      "poster": null
+    }
   },
   {
     "id": 3,
     "caption": "Outdoor courtyard",
     "art": "garden",
-    "image": null
+    "image": null,
+    "video": null
   },
   {
     "id": 4,
-    "caption": "VIP balcony lounge",
+    "caption": "Live counters",
     "art": "lattice",
-    "image": null
+    "image": null,
+    "video": {
+      "type": "mp4",
+      "url": "/Siddhartha-Palace-Banquet-in-kathmandu-offering-LIVE-Counter-menu-Veg-powered-by-partySewa.mp4",
+      "poster": null
+    }
   },
   {
     "id": 5,
     "caption": "Grand Lumbini Hall, chandeliers",
     "art": "hall",
-    "image": null
+    "image": null,
+    "video": {
+      "type": "mp4",
+      "url": "/Siddhartha-Palace-Banquet-Wedding-Venue-Hall-in-kathmandu-powered-by-partySewa.mp4",
+      "poster": null
+    }
   },
   {
     "id": 6,
-    "caption": "Grand Lumbini Hall, balcony",
+    "caption": "VIP balcony lounge",
     "art": "garden",
-    "image": null
+    "image": null,
+    "video": null
   }
 ]

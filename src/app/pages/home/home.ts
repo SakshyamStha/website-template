@@ -6,12 +6,13 @@ import { Amenities } from './sections/amenities';
 import { Packages } from './sections/packages';
 import { Stats } from './sections/stats';
 import { Gallery } from './sections/gallery';
+import { Videos } from './sections/videos';
 import { Testimonials } from './sections/testimonials';
 import { Enquiry } from './sections/enquiry';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, EventTicker, Halls, Amenities, Packages, Stats, Gallery, Testimonials, Enquiry],
+  imports: [Hero, EventTicker, Halls, Amenities, Packages, Stats, Gallery, Videos, Testimonials, Enquiry],
   template: `
     <app-hero />
     <app-event-ticker />
@@ -20,6 +21,7 @@ import { Enquiry } from './sections/enquiry';
     <app-packages />
     <app-stats />
     <app-gallery />
+    <app-videos />
     <app-testimonials />
     <app-enquiry />
   `,

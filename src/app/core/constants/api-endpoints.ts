@@ -15,6 +15,9 @@ export const API_ENDPOINTS = {
   GALLERY: {
     LIST: '/gallery/list',
   },
+  VIDEO: {
+    LIST: '/video/list',
+  },
   TESTIMONIAL: {
     LIST: '/testimonial/list',
   },

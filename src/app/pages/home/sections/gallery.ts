@@ -21,7 +21,12 @@ import { Reveal } from '../../../shared/directives/reveal';
         <div class="gallery__grid">
           @for (g of items(); track g.id; let i = $index) {
             <figure class="tile" reveal="mask" [revealIndex]="i" tabindex="0">
-              <app-art [variant]="g.art" [src]="g.image" [alt]="g.caption" />
+              <app-art
+                [variant]="g.art"
+                [src]="g.image"
+                [video]="g.video ?? null"
+                [alt]="g.caption"
+              />
               <figcaption class="tile__caption">{{ g.caption }}</figcaption>
             </figure>
           }

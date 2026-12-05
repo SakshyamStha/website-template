@@ -34,9 +34,9 @@ import { Reveal } from '../../../shared/directives/reveal';
               <h3 class="plan__name">{{ p.name }}</h3>
               <p class="plan__blurb">{{ p.blurb }}</p>
               <p class="plan__price">
-                <span class="plan__cur">{{ s().currency }}</span>
-                <!-- <span class="plan__amt">{{ p.pricePerPlate | number }}</span> -->
-                <span class="plan__unit">per plate</span>
+                <!-- <span class="plan__cur">{{ s().currency }}</span>
+                <span class="plan__amt">{{ p.pricePerPlate | number }}</span>
+                <span class="plan__unit">per plate</span> -->
               </p>
               @if (p.minGuests) {
                 <p class="plan__min">

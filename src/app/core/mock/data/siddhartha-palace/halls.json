@@ -31,7 +31,12 @@
     ],
     "art": "hall",
     "image": null,
-    "gallery": []
+    "gallery": [],
+    "video": {
+      "type": "mp4",
+      "url": "/Best-Banquet-Hall-in-kathmandu-Buddha-Hall-Banquet-Siddhartha-Palace-Banquet-in-kathmandu-powered-by-partySewa.mp4.mp4",
+      "poster": null
+    }
   },
   {
     "id": 2,
@@ -60,6 +65,11 @@
     ],
     "art": "arch",
     "image": null,
-    "gallery": []
+    "gallery": [],
+    "video": {
+      "type": "mp4",
+      "url": "/Siddhartha-Palace-Banquet-Wedding-Venue-Hall-in-kathmandu-powered-by-partySewa.mp4",
+      "poster": null
+    }
   }
 ]

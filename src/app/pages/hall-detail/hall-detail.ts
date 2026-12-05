@@ -21,12 +21,13 @@ import { SiteSettingsStore } from '../../core/services/site/site-settings-store'
 import { Art } from '../../shared/components/art/art';
 import { Icon } from '../../shared/components/icon/icon';
 import { Reveal } from '../../shared/directives/reveal';
+import { MediaUrl } from '../../shared/pipes/media-url';
 import { Enquiry } from '../home/sections/enquiry';
 
 @Component({
   selector: 'app-hall-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, RouterLink, Art, Icon, Reveal, Enquiry],
+  imports: [DecimalPipe, RouterLink, Art, Icon, Reveal, Enquiry, MediaUrl],
   template: `
     @if (hall(); as h) {
       <article class="hall-page">
@@ -50,6 +51,7 @@ import { Enquiry } from '../home/sections/enquiry';
                   <app-art
                     [variant]="h.art"
                     [src]="mainImage()"
+                    [video]="photos().length ? null : (h.video ?? null)"
                     [alt]="h.name"
                   />
                   @if (photos().length) {
@@ -71,7 +73,7 @@ import { Enquiry } from '../home/sections/enquiry';
                           (click)="active.set(i)"
                         >
                           <img
-                            [src]="p.image"
+                            [src]="p.image | mediaUrl"
                             [alt]="p.caption"
                             loading="lazy"
                             decoding="async"
@@ -206,7 +208,7 @@ import { Enquiry } from '../home/sections/enquiry';
                     (click)="open(i)"
                   >
                     <img
-                      [src]="p.image"
+                      [src]="p.image | mediaUrl"
                       [alt]="p.caption"
                       loading="lazy"
                       decoding="async"
@@ -246,13 +248,13 @@ import { Enquiry } from '../home/sections/enquiry';
                 <article class="plan" [class.plan--featured]="p.featured">
                   <h3 class="plan__name">{{ p.name }}</h3>
                   <p class="plan__blurb">{{ p.blurb }}</p>
-                  <p class="plan__price">
+                  <!-- <p class="plan__price">
                     <span class="plan__cur">{{ s().currency }}</span>
                     <span class="plan__amt">{{
                       p.pricePerPlate | number
                     }}</span>
                     <span class="plan__unit">per plate</span>
-                  </p>
+                  </p> -->
                   @if (p.minGuests) {
                     <p class="plan__min">
                       For {{ p.minGuests | number }} guests or more
@@ -312,6 +314,7 @@ import { Enquiry } from '../home/sections/enquiry';
                       <app-art
                         [variant]="o.art"
                         [src]="o.image"
+                        [video]="o.video ?? null"
                         [alt]="o.name"
                       />
                     </div>
@@ -381,7 +384,7 @@ import { Enquiry } from '../home/sections/enquiry';
             </button>
           }
           <figure class="lightbox__figure" (click)="$event.stopPropagation()">
-            <img [src]="p.image" [alt]="p.caption" />
+            <img [src]="p.image | mediaUrl" [alt]="p.caption" />
             <figcaption>
               {{ p.caption }} ({{ lightbox()! + 1 }} / {{ photos().length }})
             </figcaption>

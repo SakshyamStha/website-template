@@ -30,7 +30,12 @@ import { Reveal } from '../../../shared/directives/reveal';
               [revealIndex]="i"
             >
               <div class="hall-card__media">
-                <app-art [variant]="h.art" [src]="h.image" [alt]="h.name" />
+                <app-art
+                  [variant]="h.art"
+                  [src]="h.image"
+                  [video]="h.video ?? null"
+                  [alt]="h.name"
+                />
               </div>
               <span class="hall-card__floor">{{ h.floor }}</span>
               <div class="hall-card__body">

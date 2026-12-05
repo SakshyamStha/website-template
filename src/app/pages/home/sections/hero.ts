@@ -41,7 +41,12 @@ import { StringLights } from '../../../shared/components/string-lights/string-li
           <div class="hero__ring hero__ring--outer"></div>
           <div class="hero__ring hero__ring--inner"></div>
           <div class="hero__arch arch">
-            <app-art variant="arch" [src]="hero().image" [alt]="hero().captionTitle" />
+            <app-art
+              variant="arch"
+              [src]="hero().image"
+              [video]="hero().video ?? null"
+              [alt]="hero().captionTitle"
+            />
           </div>
           <p class="hero__caption">
             <strong>{{ hero().captionTitle }}</strong>

@@ -32,7 +32,7 @@
     }
   ],
   "poweredBy": {
-    "label": "Powered by partySewa",
+    "label": "Powered by Alisha",
     "url": ""
   },
   "theme": {
@@ -55,6 +55,10 @@
     {
       "label": "Gallery",
       "target": "gallery"
+    },
+    {
+      "label": "Videos",
+      "target": "videos"
     },
     {
       "label": "Reviews",
@@ -87,7 +91,12 @@
     ],
     "captionTitle": "Grand Buddha Hall",
     "captionText": "Grand stage, courtyard, up to 1,000 guests",
-    "image": null
+    "image": null,
+    "video": {
+      "type": "mp4",
+      "url": "/Siddhartha-Palace-Banquet-Wedding-Venue-Hall-in-kathmandu-powered-by-partySewa.mp4",
+      "poster": null
+    }
   },
   "sections": {
     "halls": {
@@ -113,6 +122,10 @@
     "enquiry": {
       "title": "Plan your event",
       "lead": "Submit your inquiry online or call us. We will arrange a venue tour and a free food tasting."
+    },
+    "videos": {
+      "title": "Watch the palace",
+      "lead": "Take a tour of the halls, decoration setups, menu and live counters."
     }
   },
   "eventTypes": [
@@ -144,5 +157,6 @@
       "label": "Google reviews"
     }
   ],
-  "priceNote": ""
+  "priceNote": "",
+  "mediaBaseUrl": "https://siddharthapalace.com/wp-content/uploads/2026/02"
 }

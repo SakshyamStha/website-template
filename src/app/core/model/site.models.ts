@@ -1,5 +1,20 @@
 export type ArtVariant = 'arch' | 'hall' | 'garden' | 'feast' | 'lattice';
 
+export type MediaType = 'mp4' | 'youtube';
+
+export interface MediaVideo {
+  type: MediaType;
+  url: string;
+  poster: string | null;
+}
+
+export interface VideoItem {
+  id: number;
+  title: string;
+  caption: string;
+  video: MediaVideo;
+}
+
 export interface ThemeConfig {
   preset: string;
   seeds: Record<string, string>;
@@ -25,6 +40,7 @@ export interface HeroContent {
   captionTitle: string;
   captionText: string;
   image: string | null;
+  video?: MediaVideo | null;
 }
 
 export interface SectionCopy {
@@ -39,6 +55,7 @@ export interface SectionsCopy {
   gallery: SectionCopy;
   reviews: SectionCopy;
   enquiry: SectionCopy;
+  videos?: SectionCopy;
 }
 
 export interface StatItem {
@@ -81,6 +98,7 @@ export interface SiteSettings {
   eventTypes: string[];
   stats: StatItem[];
   priceNote: string;
+  mediaBaseUrl?: string;
 }
 
 export interface HallCapacity {
@@ -108,6 +126,7 @@ export interface Hall {
   features: string[];
   art: ArtVariant;
   image: string | null;
+  video?: MediaVideo | null;
   gallery: HallPhoto[];
 }
 
@@ -134,6 +153,7 @@ export interface GalleryItem {
   caption: string;
   art: ArtVariant;
   image: string | null;
+  video?: MediaVideo | null;
 }
 
 export interface Testimonial {

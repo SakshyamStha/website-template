@@ -1,13 +1,28 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ArtVariant } from '../../../core/model/site.models';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ArtVariant, MediaVideo } from '../../../core/model/site.models';
+import { MediaService } from '../../../core/services/site/media-service';
+import { PlayInView } from '../../directives/play-in-view';
 
 let sequence = 0;
 
 @Component({
   selector: 'app-art',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [PlayInView],
   template: `
-    @if (src(); as url) {
+    @if (videoUrl(); as vurl) {
+      <video
+        class="art__img"
+        playInView
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        [src]="vurl"
+        [attr.poster]="imageUrl()"
+        [attr.aria-label]="alt() || null"
+      ></video>
+    } @else if (imageUrl(); as url) {
       <img class="art__img" [src]="url" [alt]="alt()" loading="lazy" decoding="async" />
     } @else {
       <svg
@@ -114,7 +129,15 @@ let sequence = 0;
 export class Art {
   readonly variant = input<ArtVariant>('arch');
   readonly src = input<string | null>(null);
+  readonly video = input<MediaVideo | null>(null);
   readonly alt = input('');
+
+  private media = inject(MediaService);
+  readonly imageUrl = computed(() => this.media.url(this.src()));
+  readonly videoUrl = computed(() => {
+    const v = this.video();
+    return v && v.type === 'mp4' ? this.media.url(v.url) : null;
+  });
 
   readonly uid = ++sequence;
   readonly five = [0, 1, 2, 3, 4];

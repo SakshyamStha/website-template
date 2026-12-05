@@ -24,6 +24,7 @@ export const MOCK_AMENITIES = palace.amenities;
 export const MOCK_PACKAGES = palace.packages;
 export const MOCK_GALLERY = palace.gallery;
 export const MOCK_TESTIMONIALS = palace.testimonials;
+export const MOCK_VIDEOS = palace.videos;
 
 export const MOCK_RESPONSES: Record<string, (body: unknown) => unknown> = {
   [API_ENDPOINTS.SETTINGS.VIEW]: () => itemResponse(MOCK_SETTINGS),
@@ -39,6 +40,7 @@ export const MOCK_RESPONSES: Record<string, (body: unknown) => unknown> = {
   [API_ENDPOINTS.PACKAGE.LIST]: () => listResponse(MOCK_PACKAGES),
   [API_ENDPOINTS.GALLERY.LIST]: () => listResponse(MOCK_GALLERY),
   [API_ENDPOINTS.TESTIMONIAL.LIST]: () => listResponse(MOCK_TESTIMONIALS),
+  [API_ENDPOINTS.VIDEO.LIST]: () => listResponse(MOCK_VIDEOS),
   [API_ENDPOINTS.ENQUIRY.CREATE]: () => ({
     success: true,
     statusCode: 201,

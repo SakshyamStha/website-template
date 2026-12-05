@@ -1,0 +1,90 @@
+{
+  "name": "Buddha Palace Banquet",
+  "tagline": "Flavors for Royalty",
+  "description": "Buddha Palace Banquet in Sanobharyang, Swoyambhu, Kathmandu. Two banquet halls for weddings, receptions, corporate functions and social events, with online date check and booking.",
+  "phone": "+9779851351897",
+  "whatsapp": "+9779802372468",
+  "email": "info@buddhapalacebanquet.com",
+  "address": "Sanobharyang, Swayambhu, Kathmandu, Nepal 44600",
+  "currency": "Rs",
+  "hours": [
+    { "days": "Online inquiry", "time": "Round the clock, from anywhere" }
+  ],
+  "socials": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/buddhapalacebanquet"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/buddhapalacebanquet/"
+    }
+  ],
+  "poweredBy": { "label": "IT Partner: Aaisha ko sathiharu", "url": "" },
+  "theme": { "preset": "rose", "seeds": {} },
+  "navigation": [
+    { "label": "Halls", "target": "halls" },
+    { "label": "Venue", "target": "services" },
+    { "label": "Menu", "target": "packages" },
+    { "label": "Gallery", "target": "gallery" },
+    { "label": "Reviews", "target": "reviews" },
+    { "label": "Contact", "target": "enquiry" }
+  ],
+  "hero": {
+    "badge": "Book now, confirm later",
+    "title": "The perfect event venue in Kathmandu",
+    "lead": "Wedding, reception, corporate function and social events at Sanobharyang, Swoyambhu. Check your date and get a quote online.",
+    "primaryCta": "Check available dates",
+    "secondaryCta": "See the halls",
+    "facts": [
+      { "value": "1,500", "label": "reception guests" },
+      { "value": "2", "label": "banquet halls" },
+      { "value": "2", "label": "menu packages" }
+    ],
+    "captionTitle": "Buddha Hall",
+    "captionText": "Ground floor, up to 1,500 guests",
+    "image": "https://buddhapalacebanquet.com/wp-content/uploads/2024/07/Buddha-Palace-Banquet-is-located-in-Swoyambhu-Kathmandu-Nepal-powered-by-partySewa-1024x683.jpg"
+  },
+  "sections": {
+    "halls": {
+      "title": "Two magnificent banquet halls",
+      "lead": "Each hall has elegant decor and a grand layout for large gatherings and formal events, with state-of-the-art facilities and customizable decor."
+    },
+    "services": {
+      "title": "A luxurious banquet, designed for your day",
+      "lead": "Wedding, reception, corporate function and social events, in a venue built for picture-perfect moments."
+    },
+    "packages": {
+      "title": "Menu options",
+      "lead": "Two menu types. Each package includes a complete set of cuisines from starters to dessert. Pick the one that suits your style and budget."
+    },
+    "gallery": {
+      "title": "Picture-perfect banquet",
+      "lead": "Landscapes, amenities and interiors set up for striking pictures of your special moments."
+    },
+    "reviews": {
+      "title": "What our customers say",
+      "lead": "Google reviews from guests and hosts."
+    },
+    "enquiry": {
+      "title": "Book now, confirm later",
+      "lead": "Submit your inquiry online or call us. We are available through the website round the clock."
+    }
+  },
+  "eventTypes": [
+    "Wedding",
+    "Reception",
+    "Anniversary",
+    "Birthday",
+    "Pasni",
+    "Corporate Event",
+    "Other"
+  ],
+  "stats": [
+    { "value": 1500, "suffix": "", "label": "reception guests in Buddha Hall" },
+    { "value": 500, "suffix": "+", "label": "ceremony guests in Lumbini Hall" },
+    { "value": 2, "suffix": "", "label": "banquet halls" },
+    { "value": 3, "suffix": "", "label": "five-star Google reviews" }
+  ],
+  "priceNote": "Offered prices are for a minimum guest size of 300 pax. Below that, there will be a slight increase in the price. Conditions apply."
+}

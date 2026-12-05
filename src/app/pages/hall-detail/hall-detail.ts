@@ -52,10 +52,12 @@ import { Enquiry } from '../home/sections/enquiry';
                     [src]="mainImage()"
                     [alt]="h.name"
                   />
-                  <span class="hall-hero__count">
-                    <app-icon name="image" [size]="16" />
-                    {{ photos().length }} photos
-                  </span>
+                  @if (photos().length) {
+                    <span class="hall-hero__count">
+                      <app-icon name="image" [size]="16" />
+                      {{ photos().length }} photos
+                    </span>
+                  }
                 </button>
                 @if (photos().length > 1) {
                   <ul class="hall-hero__thumbs">
@@ -106,7 +108,9 @@ import { Enquiry } from '../home/sections/enquiry';
                     <strong>{{ s().currency }} {{ price | number }}</strong>
                     <span>/ plate</span>
                   </p>
-                  <p class="hall-hero__note">{{ s().priceNote }}</p>
+                  @if (s().priceNote) {
+                    <p class="hall-hero__note">{{ s().priceNote }}</p>
+                  }
                 }
                 <div class="hall-hero__actions">
                   <button
@@ -130,7 +134,7 @@ import { Enquiry } from '../home/sections/enquiry';
 
         <nav class="tabs" aria-label="Hall sections">
           <div class="container tabs__row">
-            @for (t of tabs; track t.id) {
+            @for (t of tabs(); track t.id) {
               <a
                 class="tabs__link"
                 [class.is-active]="activeTab() === t.id"
@@ -185,33 +189,35 @@ import { Enquiry } from '../home/sections/enquiry';
           </div>
         </section>
 
-        <section class="section section--alt hall-section" id="hall-photos">
-          <div class="container">
-            <header class="section-head" reveal>
-              <h2 class="section-title">Photos of {{ h.name }}</h2>
-            </header>
-            <div class="mosaic">
-              @for (p of photos(); track p.image; let i = $index) {
-                <button
-                  class="mosaic__item"
-                  type="button"
-                  reveal="mask"
-                  [revealIndex]="i"
-                  [attr.aria-label]="'Open photo: ' + p.caption"
-                  (click)="open(i)"
-                >
-                  <img
-                    [src]="p.image"
-                    [alt]="p.caption"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="mosaic__caption">{{ p.caption }}</span>
-                </button>
-              }
+        @if (photos().length) {
+          <section class="section section--alt hall-section" id="hall-photos">
+            <div class="container">
+              <header class="section-head" reveal>
+                <h2 class="section-title">Photos of {{ h.name }}</h2>
+              </header>
+              <div class="mosaic">
+                @for (p of photos(); track p.image; let i = $index) {
+                  <button
+                    class="mosaic__item"
+                    type="button"
+                    reveal="mask"
+                    [revealIndex]="i"
+                    [attr.aria-label]="'Open photo: ' + p.caption"
+                    (click)="open(i)"
+                  >
+                    <img
+                      [src]="p.image"
+                      [alt]="p.caption"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span class="mosaic__caption">{{ p.caption }}</span>
+                  </button>
+                }
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        }
 
         <section class="section hall-section" id="hall-features">
           <div class="container">
@@ -247,9 +253,11 @@ import { Enquiry } from '../home/sections/enquiry';
                     }}</span>
                     <span class="plan__unit">per plate</span>
                   </p>
-                  <p class="plan__min">
-                    For {{ p.minGuests | number }} guests or more
-                  </p>
+                  @if (p.minGuests) {
+                    <p class="plan__min">
+                      For {{ p.minGuests | number }} guests or more
+                    </p>
+                  }
                   <ul class="plan__list">
                     @for (item of p.includes; track item) {
                       <li>{{ item }}</li>
@@ -274,7 +282,9 @@ import { Enquiry } from '../home/sections/enquiry';
                 </article>
               }
             </div>
-            <p class="packages__note">{{ s().priceNote }}</p>
+            @if (s().priceNote) {
+              <p class="packages__note">{{ s().priceNote }}</p>
+            }
           </div>
         </section>
 
@@ -393,13 +403,15 @@ export class HallDetail {
 
   readonly s = inject(SiteSettingsStore).settings;
 
-  readonly tabs = [
-    { id: 'hall-overview', label: 'Overview' },
-    { id: 'hall-photos', label: 'Photos' },
-    { id: 'hall-features', label: 'Features' },
-    { id: 'hall-menus', label: 'Menus' },
-    { id: 'enquiry', label: 'Enquire' },
-  ];
+  readonly tabs = computed(() =>
+    [
+      { id: 'hall-overview', label: 'Overview' },
+      { id: 'hall-photos', label: 'Photos' },
+      { id: 'hall-features', label: 'Features' },
+      { id: 'hall-menus', label: 'Menus' },
+      { id: 'enquiry', label: 'Enquire' },
+    ].filter((t) => t.id !== 'hall-photos' || this.photos().length > 0),
+  );
 
   readonly hall = toSignal(
     this.route.paramMap.pipe(
@@ -475,8 +487,8 @@ export class HallDetail {
 
   @HostListener('window:scroll')
   onScroll(): void {
-    let current = this.tabs[0].id;
-    for (const t of this.tabs) {
+    let current = this.tabs()[0].id;
+    for (const t of this.tabs()) {
       const el = this.doc.getElementById(t.id);
       if (el && el.getBoundingClientRect().top <= 160) current = t.id;
     }
@@ -532,7 +544,7 @@ export class HallDetail {
 
   choose(h: Hall, p: PartyPackage): void {
     this.draft.set({
-      guests: p.minGuests,
+      ...(p.minGuests ? { guests: p.minGuests } : {}),
       message: `${h.name}: I am interested in the ${p.name} package.`,
     });
     this.scroll.to('enquiry');

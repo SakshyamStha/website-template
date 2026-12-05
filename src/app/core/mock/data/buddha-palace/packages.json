@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "Diamond",
+    "blurb": "A complete set of cuisines from starters to dessert.",
+    "pricePerPlate": 2600,
+    "minGuests": 300,
+    "featured": false,
+    "includes": ["Starters", "Main course", "Dessert"],
+    "menuUrl": "https://partysewaonlinebooking.buddhapalacebanquet.com/Admin/Task/Booking?pages=View%20Menu/156"
+  },
+  {
+    "id": 2,
+    "name": "Golden",
+    "blurb": "A complete set of cuisines from starters to dessert.",
+    "pricePerPlate": 2200,
+    "minGuests": 300,
+    "featured": false,
+    "includes": ["Starters", "Main course", "Dessert"],
+    "menuUrl": "https://partysewaonlinebooking.buddhapalacebanquet.com/Admin/Task/Booking?pages=View%20Menu/155"
+  }
+]

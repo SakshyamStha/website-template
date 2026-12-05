@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "caption": "Grand Buddha Hall, grand stage",
+    "art": "arch",
+    "image": null
+  },
+  {
+    "id": 2,
+    "caption": "Grand Buddha Hall, dining hall",
+    "art": "feast",
+    "image": null
+  },
+  {
+    "id": 3,
+    "caption": "Outdoor courtyard",
+    "art": "garden",
+    "image": null
+  },
+  {
+    "id": 4,
+    "caption": "VIP balcony lounge",
+    "art": "lattice",
+    "image": null
+  },
+  {
+    "id": 5,
+    "caption": "Grand Lumbini Hall, chandeliers",
+    "art": "hall",
+    "image": null
+  },
+  {
+    "id": 6,
+    "caption": "Grand Lumbini Hall, balcony",
+    "art": "garden",
+    "image": null
+  }
+]

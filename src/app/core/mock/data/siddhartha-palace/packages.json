@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Diamond",
+    "blurb": "Our premium menu with 57 dishes.",
+    "pricePerPlate": 2600,
+    "minGuests": null,
+    "featured": false,
+    "includes": [
+      "57 dishes"
+    ],
+    "menuUrl": "https://partysewaonlinebooking.siddharthapalace.com/Admin/Task/Booking?pages=View%20Menu/236"
+  },
+  {
+    "id": 2,
+    "name": "Golden",
+    "blurb": "Our classic menu with 40 dishes.",
+    "pricePerPlate": 2200,
+    "minGuests": null,
+    "featured": false,
+    "includes": [
+      "40 dishes"
+    ],
+    "menuUrl": "https://partysewaonlinebooking.siddharthapalace.com/Admin/Task/Booking?pages=View%20Menu/236"
+  }
+]

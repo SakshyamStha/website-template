@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "slug": "grand-buddha-hall",
+    "name": "Grand Buddha Hall",
+    "tagline": "Spacious hall for grand weddings and receptions",
+    "summary": "A luxurious, high-ceiling hall with a grand stage, a separate reception hall, a dining hall and an open courtyard.",
+    "description": [
+      "Grand Buddha Hall is luxurious and spacious, ideal for grand weddings and receptions for up to 1,000 guests. Its high ceiling and majestic architecture give a modern ambience that suits elegant wedding decor and lighting.",
+      "The hall has a grand stage area, a separate reception hall and a well-demarcated dining hall for smooth guest flow. A VIP balcony lounge and a stylish bar area complete the setup.",
+      "An annexed open courtyard is ideal for mehendi, haldi, welcome drinks and pre-wedding photography."
+    ],
+    "capacity": 1000,
+    "area": null,
+    "floor": "Main hall with courtyard",
+    "bestFor": "Weddings and grand receptions",
+    "capacities": [
+      {
+        "label": "Wedding reception",
+        "value": "Up to 1,000 guests"
+      }
+    ],
+    "features": [
+      "Grand stage area",
+      "Separate reception hall",
+      "Well-demarcated dining hall",
+      "VIP balcony lounge",
+      "Bar area",
+      "Annexed open courtyard",
+      "High ceiling and majestic architecture"
+    ],
+    "art": "hall",
+    "image": null,
+    "gallery": []
+  },
+  {
+    "id": 2,
+    "slug": "grand-lumbini-hall",
+    "name": "Grand Lumbini Hall",
+    "tagline": "Elegant hall for intimate events and private functions",
+    "summary": "A refined hall with sparkling chandeliers, a reception stage, a bar area and an annexed balcony.",
+    "description": [
+      "Grand Lumbini Hall is a spacious and elegant venue designed for all types of celebrations. The expansive main hall offers flexible seating for weddings, receptions, corporate events and social gatherings.",
+      "High ceilings and sparkling chandeliers create a grand, luxurious atmosphere, perfect for stage setups and beautiful decor. The hall also has a bar area and premium decor.",
+      "An annexed large balcony gives guests extra space to relax or capture memorable photos."
+    ],
+    "capacity": null,
+    "area": null,
+    "floor": "Main hall with balcony",
+    "bestFor": "Intimate events and private functions",
+    "capacities": [],
+    "features": [
+      "Expansive main hall",
+      "Flexible seating layout",
+      "Reception stage",
+      "Bar area",
+      "Sparkling chandeliers",
+      "Premium decor",
+      "Annexed large balcony"
+    ],
+    "art": "arch",
+    "image": null,
+    "gallery": []
+  }
+]

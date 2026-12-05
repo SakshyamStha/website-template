@@ -1,19 +1,7 @@
 import { API_ENDPOINTS } from '../constants/api-endpoints';
 import { ApiItemResponse, ApiListResponse } from '../model/structure.models';
-import settingsData from './data/settings.json';
-import hallsData from './data/halls.json';
-import amenitiesData from './data/amenities.json';
-import packagesData from './data/packages.json';
-import galleryData from './data/gallery.json';
-import testimonialsData from './data/testimonials.json';
-import {
-  Amenity,
-  GalleryItem,
-  Hall,
-  PartyPackage,
-  SiteSettings,
-  Testimonial,
-} from '../model/site.models';
+import { ACTIVE_PALACE_ID } from '../config/palace.config';
+import { PALACE_DATA, PalaceData } from './palace-registry';
 
 export function listResponse<T>(data: T[]): ApiListResponse<T> {
   return { success: true, statusCode: 200, statusMessage: 'OK', message: '', count: data.length, data };
@@ -23,12 +11,19 @@ export function itemResponse<T>(data: T): ApiItemResponse<T> {
   return { success: true, statusCode: 200, statusMessage: 'OK', message: '', data };
 }
 
-export const MOCK_SETTINGS = settingsData as SiteSettings;
-export const MOCK_HALLS = hallsData as Hall[];
-export const MOCK_AMENITIES = amenitiesData as Amenity[];
-export const MOCK_PACKAGES = packagesData as PartyPackage[];
-export const MOCK_GALLERY = galleryData as GalleryItem[];
-export const MOCK_TESTIMONIALS = testimonialsData as Testimonial[];
+const palace = (PALACE_DATA as Record<string, PalaceData>)[ACTIVE_PALACE_ID];
+if (!palace) {
+  throw new Error(
+    `Unknown ACTIVE_PALACE_ID "${ACTIVE_PALACE_ID}". Valid ids: ${Object.keys(PALACE_DATA).join(', ')}`,
+  );
+}
+
+export const MOCK_SETTINGS = palace.settings;
+export const MOCK_HALLS = palace.halls;
+export const MOCK_AMENITIES = palace.amenities;
+export const MOCK_PACKAGES = palace.packages;
+export const MOCK_GALLERY = palace.gallery;
+export const MOCK_TESTIMONIALS = palace.testimonials;
 
 export const MOCK_RESPONSES: Record<string, (body: unknown) => unknown> = {
   [API_ENDPOINTS.SETTINGS.VIEW]: () => itemResponse(MOCK_SETTINGS),

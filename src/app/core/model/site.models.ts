@@ -100,7 +100,7 @@ export interface Hall {
   tagline: string;
   summary: string;
   description: string[];
-  capacity: number;
+  capacity: number | null;
   area: string | null;
   floor: string;
   bestFor: string;
@@ -123,7 +123,7 @@ export interface PartyPackage {
   name: string;
   blurb: string;
   pricePerPlate: number;
-  minGuests: number;
+  minGuests: number | null;
   featured: boolean;
   includes: string[];
   menuUrl: string | null;

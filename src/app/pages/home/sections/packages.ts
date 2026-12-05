@@ -38,9 +38,11 @@ import { Reveal } from '../../../shared/directives/reveal';
                 <!-- <span class="plan__amt">{{ p.pricePerPlate | number }}</span> -->
                 <span class="plan__unit">per plate</span>
               </p>
-              <p class="plan__min">
-                For {{ p.minGuests | number }} guests or more
-              </p>
+              @if (p.minGuests) {
+                <p class="plan__min">
+                  For {{ p.minGuests | number }} guests or more
+                </p>
+              }
               <ul class="plan__list">
                 @for (item of p.includes; track item) {
                   <li>{{ item }}</li>
@@ -61,7 +63,9 @@ import { Reveal } from '../../../shared/directives/reveal';
             </article>
           }
         </div>
-        <p class="packages__note">{{ s().priceNote }}</p>
+        @if (s().priceNote) {
+          <p class="packages__note">{{ s().priceNote }}</p>
+        }
       </div>
     </section>
   `,
@@ -81,7 +85,7 @@ export class Packages {
 
   choose(p: PartyPackage): void {
     this.draft.set({
-      guests: p.minGuests,
+      ...(p.minGuests ? { guests: p.minGuests } : {}),
       message: `I am interested in the ${p.name} package.`,
     });
     this.scroll.to('enquiry');

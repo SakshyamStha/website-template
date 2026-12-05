@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Elegant interior design",
+    "text": "High ceilings, sparkling chandeliers and premium decor create a warm yet luxurious atmosphere.",
+    "tag": "Venue"
+  },
+  {
+    "id": 2,
+    "name": "Courtyard and lounge",
+    "text": "An outdoor courtyard for mehendi, haldi and welcome drinks, plus a VIP balcony lounge and bar areas.",
+    "tag": "Venue"
+  },
+  {
+    "id": 3,
+    "name": "Live counters",
+    "text": "Live counter menus in both vegetarian and non-vegetarian options.",
+    "tag": "Food"
+  },
+  {
+    "id": 4,
+    "name": "Flexible menu packages",
+    "text": "High-quality food with menu packages tailored to different event types and budgets.",
+    "tag": "Food"
+  },
+  {
+    "id": 5,
+    "name": "Easy to reach",
+    "text": "Located in Sukedhara, with easy access from Jorpati, Chabahil, Maharajgunj, Dhumbarahi, Kapan, Budhanilkantha, Hattigauda and Golfutar.",
+    "tag": "Location"
+  },
+  {
+    "id": 6,
+    "name": "Online booking",
+    "text": "Check availability, estimate cost and submit your inquiry online, any time.",
+    "tag": "Online"
+  }
+]

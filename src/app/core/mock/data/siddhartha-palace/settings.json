@@ -1,0 +1,148 @@
+{
+  "name": "Siddhartha Palace Banquet",
+  "tagline": "Celebrate Grand. Celebrate Here",
+  "description": "Siddhartha Palace Banquet in Sukedhara, Kathmandu. Two elegant halls for weddings, receptions, corporate events, birthdays and family gatherings, with online availability check and booking.",
+  "phone": "+9779851330797",
+  "whatsapp": "+9779802378729",
+  "email": "reception@siddharthapalace.com",
+  "address": "Sukedhara Chowk, Kathmandu 44600",
+  "currency": "Rs",
+  "hours": [
+    {
+      "days": "Online inquiry",
+      "time": "Anytime, from anywhere"
+    }
+  ],
+  "socials": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61583447121843"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/siddhartha_palace_banquet/"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@siddharthapalace1"
+    },
+    {
+      "label": "Google",
+      "url": "https://share.google/jpYMBtOqYQdWSmkOi"
+    }
+  ],
+  "poweredBy": {
+    "label": "Powered by partySewa",
+    "url": ""
+  },
+  "theme": {
+    "preset": "midnight",
+    "seeds": {}
+  },
+  "navigation": [
+    {
+      "label": "Halls",
+      "target": "halls"
+    },
+    {
+      "label": "Venue",
+      "target": "services"
+    },
+    {
+      "label": "Menu",
+      "target": "packages"
+    },
+    {
+      "label": "Gallery",
+      "target": "gallery"
+    },
+    {
+      "label": "Reviews",
+      "target": "reviews"
+    },
+    {
+      "label": "Contact",
+      "target": "enquiry"
+    }
+  ],
+  "hero": {
+    "badge": "Check availability online",
+    "title": "The perfect venue for grand weddings and receptions",
+    "lead": "A luxury banquet hall in Sukedhara, Kathmandu. Check your date, estimate your cost and book online, or visit the venue directly.",
+    "primaryCta": "Check available dates",
+    "secondaryCta": "See the halls",
+    "facts": [
+      {
+        "value": "1,000",
+        "label": "reception guests"
+      },
+      {
+        "value": "2",
+        "label": "banquet halls"
+      },
+      {
+        "value": "2",
+        "label": "menu packages"
+      }
+    ],
+    "captionTitle": "Grand Buddha Hall",
+    "captionText": "Grand stage, courtyard, up to 1,000 guests",
+    "image": null
+  },
+  "sections": {
+    "halls": {
+      "title": "Two elegant event halls",
+      "lead": "From grand wedding receptions to intimate private functions, each hall is built to host your celebration."
+    },
+    "services": {
+      "title": "A venue made for celebration",
+      "lead": "Weddings, receptions, corporate events, birthdays and family gatherings, in a space that adapts to any decoration theme."
+    },
+    "packages": {
+      "title": "Menu options",
+      "lead": "Two menu packages with flexible choices for different event types and budgets. Open a menu to see every dish."
+    },
+    "gallery": {
+      "title": "Inside the palace",
+      "lead": "Halls, courtyard, lounge and decoration setups at Siddhartha Palace Banquet."
+    },
+    "reviews": {
+      "title": "What our customers say",
+      "lead": "Google reviews from guests and hosts."
+    },
+    "enquiry": {
+      "title": "Plan your event",
+      "lead": "Submit your inquiry online or call us. We will arrange a venue tour and a free food tasting."
+    }
+  },
+  "eventTypes": [
+    "Wedding",
+    "Reception",
+    "Anniversary",
+    "Corporate Event",
+    "Other"
+  ],
+  "stats": [
+    {
+      "value": 1000,
+      "suffix": "",
+      "label": "guests in Grand Buddha Hall"
+    },
+    {
+      "value": 2,
+      "suffix": "",
+      "label": "banquet halls"
+    },
+    {
+      "value": 57,
+      "suffix": "",
+      "label": "dishes in the Diamond menu"
+    },
+    {
+      "value": 11,
+      "suffix": "",
+      "label": "Google reviews"
+    }
+  ],
+  "priceNote": ""
+}
